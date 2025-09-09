@@ -1,20 +1,18 @@
 package acl
 
-//go:generate go run github.com/deepmap/oapi-codegen/cmd/oapi-codegen@v1.5.6 \
-// -generate types,chi-server -package apigen \
-// -o ../../internal/apigen/authapi.gen.go ../../api/authorization.yml
+//go:generate go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen -generate types,server,spec -package server -o api.gen.go ../../api/authorization.yml
 
 import (
 	"encoding/json"
 	"errors"
 	"net/http"
 
-	"github.com/devavratjivani/lakefs-acl-server-standalone/internal/apigen"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/getkin/kin-openapi/routers"
 	"github.com/getkin/kin-openapi/routers/legacy"
 	"github.com/go-chi/chi/v5"
+	"github.com/treeverse/lakefs/contrib/auth/apigen"
 	"github.com/treeverse/lakefs/pkg/auth"
 	"github.com/treeverse/lakefs/pkg/httputil"
 	"github.com/treeverse/lakefs/pkg/logging"

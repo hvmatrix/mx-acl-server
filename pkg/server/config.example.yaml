@@ -1,0 +1,56 @@
+# ACL Server Configuration Example
+# 
+# This file shows all available configuration options for the lakeFS ACL Server.
+# You can use environment variables by prefixing with ACLSERVER_ and using underscores
+# For example: ACLSERVER_LISTEN_ADDRESS, ACLSERVER_DATABASE_TYPE, etc.
+
+# Server listen address
+listen_address: "0.0.0.0:8001"
+
+# Database configuration
+database:
+  # Database type: "postgres", "local", "dynamodb"
+  type: "postgres"
+  
+  # PostgreSQL configuration
+  postgres:
+    connection_string: "postgres://username:password@localhost:5432/aclserver?sslmode=disable"
+    max_open_connections: 25
+    max_idle_connections: 25
+    connection_max_lifetime: "5m"
+  
+  # Local BadgerDB configuration (alternative to postgres)
+  # local:
+  #   path: "~/aclserver/metadata"
+  #   prefetch_size: 256
+  #   sync_writes: true
+  
+  # DynamoDB configuration (alternative to postgres)
+  # dynamodb:
+  #   table_name: "aclserver"
+  #   scan_limit: 1024
+
+# Encryption configuration
+encrypt:
+  # Secret key for encryption - REQUIRED
+  # This should be the same as your main lakeFS encryption key
+  # Generate a secure random key and store it safely
+  secret_key: "your-secure-encryption-key-change-this"
+
+# Cache configuration
+cache:
+  enabled: true
+  size: 1024           # Number of items to cache
+  ttl: "20s"          # Time to live for cache entries
+  jitter: "3s"        # Random jitter to prevent cache stampedes
+
+# Example environment variable configuration:
+# 
+# export ACLSERVER_LISTEN_ADDRESS="0.0.0.0:8001"
+# export ACLSERVER_DATABASE_TYPE="postgres"
+# export ACLSERVER_DATABASE_POSTGRES_CONNECTION_STRING="postgres://user:pass@localhost:5432/aclserver?sslmode=disable"
+# export ACLSERVER_ENCRYPT_SECRET_KEY="your-secure-encryption-key"
+# export ACLSERVER_CACHE_ENABLED="true"
+# export ACLSERVER_CACHE_SIZE="1024"
+# export ACLSERVER_CACHE_TTL="20s"
+# export ACLSERVER_CACHE_JITTER="3s"

@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/devavratjivani/lakefs-acl-server-standalone/internal/apigen"
 	"github.com/go-openapi/swag"
+	"github.com/treeverse/lakefs/contrib/auth/apigen"
 	"github.com/treeverse/lakefs/pkg/auth"
 	"github.com/treeverse/lakefs/pkg/auth/model"
 	"github.com/treeverse/lakefs/pkg/logging"

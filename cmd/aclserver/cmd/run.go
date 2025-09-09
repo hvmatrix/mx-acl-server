@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	acl "github.com/devavratjivani/mx-lakefs-acl-server-standalone/pkg/server"
+	acl "github.com/hvmatrix/mx-acl-server/pkg/server"
 	"github.com/spf13/cobra"
 	"github.com/treeverse/lakefs/pkg/auth/crypt"
 	"github.com/treeverse/lakefs/pkg/kv"

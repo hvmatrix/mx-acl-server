@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/devavratjivani/lakefs-acl-server-standalone/pkg/server/cmd/aclserver/cmd"
+	"github.com/hvmatrix/mx-acl-server/pkg/server/cmd/acl/cmd"
 )
 
 func main() {

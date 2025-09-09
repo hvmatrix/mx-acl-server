@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: aclserver
+      POSTGRES_PASSWORD: aclserver
+      POSTGRES_DB: aclserver
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aclserver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  aclserver:
+    build: .
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ACLSERVER_LISTEN_ADDRESS: "0.0.0.0:8001"
+      ACLSERVER_DATABASE_TYPE: "postgres"
+      ACLSERVER_DATABASE_POSTGRES_CONNECTION_STRING: "postgres://aclserver:aclserver@postgres:5432/aclserver?sslmode=disable"
+      ACLSERVER_ENCRYPT_SECRET_KEY: "your-secret-key-change-this-in-production"
+      ACLSERVER_CACHE_ENABLED: "true"
+      ACLSERVER_CACHE_SIZE: "1024"
+      ACLSERVER_CACHE_TTL: "20s"
+      ACLSERVER_CACHE_JITTER: "3s"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/_health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

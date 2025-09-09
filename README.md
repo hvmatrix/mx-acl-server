@@ -90,3 +90,64 @@ cd cmd/acl
 ./aclserver run --config aclserver.yaml
 ```
 
+
+
+
+
+Changes made from scratch
+
+
+
+go mod tidy used the
+
+**Adds missing modules**:
+ If your code imports a package that is not yet in `go.mod`, `go mod tidy` will add it.
+
+**Removes unused modules**:
+ If there are dependencies in your `go.mod` or `go.sum` that your project no longer uses, it removes them.
+
+**Updates `go.sum`**:
+ Ensures that `go.sum` (which keeps checksums of module versions for security and reproducibility) is consistent with the dependencies you actually use.
+
+go get github.com/deepmap/oapi-codegen/v2@latest
+
+if u are getting any file 
+again go for
+
+go mod tidy
+
+and then
+
+make generate
+
+changes in serve.io
+
+
+
+pkg/serve.go
+
+*//go:generate go run github.com/deepmap/oapi-codegen/cmd/oapi-codegen@v1.5.6 -package apigen -generate "types,chi-server,spec" -templates ../../../pkg/api/tmpl -o ../apigen/authapi.gen.go ../../../api/authorization.yml*
+
+
+
+
+
+github.com/oapi-codegen/oapi-codegen/v2 v2.5.0
+
+```
+make generate
+go mod download github.com/oapi-codegen/oapi-codegen/v2
+make generate
+go mod tidy
+make generate
+go get github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
+make generate
+make build
+```
+
+
+
+
+
+
+
